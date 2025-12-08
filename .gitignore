@@ -1,0 +1,4 @@
+/trash/
+# Ignore large cached files ,virtual environments
+venv/
+__pycache__/

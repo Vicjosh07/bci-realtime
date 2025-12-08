@@ -1,0 +1,10 @@
+mne
+numpy
+scipy
+matplotlib
+scikit-learn
+pyedflib
+# tk
+pandas
+torch
+streamlit
