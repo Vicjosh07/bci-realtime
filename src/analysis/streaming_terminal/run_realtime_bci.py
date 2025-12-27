@@ -10,8 +10,8 @@ from src.analysis.streaming_terminal.classifier_v0 import EventAlignedBCI
 # CONFIGURATION
 # ============================================
 
-EDF_FILE = 'data/S046R04.edf'  # Adjust path
-CHUNK_DURATION = 0.5 # seconds
+EDF_FILE = 'data/S072R04.edf'  # Adjust path
+CHUNK_DURATION = 0.2 # seconds
 MOTOR_CHANNELS = [1, 3, 5, 8, 10, 12, 15, 17, 19]  # C3, Cz, C4 indices (adjust for your data!)
 
 # ============================================
@@ -125,6 +125,6 @@ bci.print_stats()
 
 # If you want to save results for later analysis:
 import json
-with open('results_log.json', 'w') as f:
+with open('results/results_log.json', 'w') as f:
     json.dump(bci.stats, f, indent=2)
 print("\n✓ Streaming finished.")

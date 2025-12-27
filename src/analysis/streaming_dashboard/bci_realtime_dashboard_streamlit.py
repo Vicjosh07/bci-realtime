@@ -1,4 +1,3 @@
-# src/bci_realtime_dashboard_streamlit.py
 """
 Streamlit-based real-time BCI dashboard (Lean & Modern)
 Drop-in replacement for the Tkinter dashboard UI layer.
@@ -10,11 +9,8 @@ import matplotlib.pyplot as plt
 from collections import deque
 import numpy as np
 import pickle
-import threading
 import time
 import queue
-import sys
-from pathlib import Path
 
 # --- Config ---
 PLOT_MAXLEN = 200
@@ -120,9 +116,9 @@ def render_history_plot():
         times_arr = np.array(times)
         preds_arr = np.array(preds)
         if corrects.any():
-            ax.scatter(times_arr[corrects], preds_arr[corrects], label='Correct', zorder=3)
+            ax.scatter(times_arr[corrects], preds_arr[corrects], label='Correct', zorder=3, color='green')
         if (~corrects).any():
-            ax.scatter(times_arr[~corrects], preds_arr[~corrects], label='Wrong', zorder=3)
+            ax.scatter(times_arr[~corrects], preds_arr[~corrects], label='Wrong', zorder=3, color='red')
     ax.set_ylim(-0.3, 1.3)
     ax.set_yticks([0, 1])
     ax.set_yticklabels(['Left Hand', 'Right Hand'])
@@ -162,7 +158,7 @@ def start_streaming():
         return
 
     # Adjust these paths if your workspace layout differs
-    EDF_FILE = "data/S046R04.edf"
+    EDF_FILE = "data/S072R04.edf"
     MODEL_PKL = "models/motor_imagery_model.pkl"
     MOTOR_CHANNELS = [1, 3, 5, 8, 10, 12, 15, 17, 19]
 
@@ -179,7 +175,7 @@ def start_streaming():
 
     # Build simulator and BCI
     try:
-        sim = EEGSimulator(EDF_FILE, chunk_duration=0.1)
+        sim = EEGSimulator(EDF_FILE, chunk_duration=0.2)
         events, event_dict = sim.get_event()
         if len(events) == 0:
             st.error("No events found in EDF file.")

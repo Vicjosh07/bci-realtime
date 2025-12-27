@@ -2,3 +2,4 @@
 # Ignore large cached files ,virtual environments
 venv/
 __pycache__/
+motor_imagery_debug.ipynb

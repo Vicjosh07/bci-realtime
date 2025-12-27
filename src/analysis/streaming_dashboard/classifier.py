@@ -1,5 +1,5 @@
 """
-classifier_v2.py - Event-Aligned Real-Time BCI
+classifier.py - Event-Aligned Real-Time BCI
 """
 
 import numpy as np
@@ -83,9 +83,6 @@ class EventAlignedBCI:
         self.buffer = RealTimeBuffer(window_duration=3.5, sf=sf)
         self.current_sample = 0
         
-        # Filter coefficients (compute once, reuse)
-        self.b_bp, self.a_bp = butter(4, [8, 30], btype='band', fs=sf)
-        self.b_notch, self.a_notch = butter(4, [59, 61], btype='bandstop', fs=sf)
         
         # Statistics tracking
         self.stats = {
