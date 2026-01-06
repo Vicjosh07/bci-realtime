@@ -10,9 +10,9 @@ from src.analysis.streaming_terminal.classifier_v0 import EventAlignedBCI
 # CONFIGURATION
 # ============================================
 
-EDF_FILE = 'data/S072R04.edf'  # Adjust path
+EDF_FILE = 'data/S034R04.edf'  # Adjust path
 CHUNK_DURATION = 0.2 # seconds
-MOTOR_CHANNELS = [1, 3, 5, 8, 10, 12, 15, 17, 19]  # C3, Cz, C4 indices (adjust for your data!)
+MOTOR_CHANNELS = [1, 3, 5, 8, 10, 12, 15, 17, 19]  
 
 # ============================================
 # LOAD MODEL

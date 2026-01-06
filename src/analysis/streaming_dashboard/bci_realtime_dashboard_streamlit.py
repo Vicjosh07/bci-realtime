@@ -1,7 +1,5 @@
 """
 Streamlit-based real-time BCI dashboard (Lean & Modern)
-Drop-in replacement for the Tkinter dashboard UI layer.
-Keep your simulator and classifier files; this file will load them and start streaming.
 """
 
 import streamlit as st
@@ -63,7 +61,7 @@ with right_col:
     stop_button = st.button("Stop Stream")
     st.write("")
     st.write("Model file:")
-    st.text("/data/motor_imagery_model.pkl (edit path below if needed)")
+    st.text("/data/motor_imagery_model.pkl")
     st.write("")
     st.write("Tip: close the Codespaces forwarded port to stop.")
 
@@ -132,13 +130,7 @@ def render_history_plot():
 
 # --- Integration helpers for simulator thread to call ---
 def enqueue_result(result, ground_truth=None):
-    """
-    Call this from your simulator/C++ streaming callback thread.
-    Example (inside simulator thread):
-        result = bci.process_chunk(chunk)
-        gt = sim.get_current_ground_truth()
-        results_q.put((result, gt))
-    """
+    
     results_q.put((result, ground_truth))
 
 # --- Start / stop handling ---
@@ -158,7 +150,7 @@ def start_streaming():
         return
 
     # Adjust these paths if your workspace layout differs
-    EDF_FILE = "data/S072R04.edf"
+    EDF_FILE = "data/S034R04.edf"
     MODEL_PKL = "models/motor_imagery_model.pkl"
     MOTOR_CHANNELS = [1, 3, 5, 8, 10, 12, 15, 17, 19]
 
@@ -201,7 +193,7 @@ def start_streaming():
             gt = sim.get_current_ground_truth()
             results_q.put((result, gt))
         except Exception as e:
-            # Put a safe None so UI doesn't crash; you can inspect logs
+            
             results_q.put((None, None))
             print("on_chunk error:", e)
 
@@ -249,7 +241,7 @@ try:
                 # render 'idle' UI (no new classification)
                 render_prediction_block(None, "...", 0.0, False, status_str="Idle/Error")
             else:
-                # Extract fields using same keys your TK version expected
+               
                 status = result.get("status", "")
                 if status == "skipped":
                     render_prediction_block(None, "(Not classifying)", 0.0, False, status_str="Rest")

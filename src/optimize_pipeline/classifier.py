@@ -82,14 +82,6 @@ class EventAlignedBCI:
         # Determine number of CSP components from mean/std shape if not provided
         self.n_components = n_components if n_components is not None else len(csp_mean)
         
-        # CSP filters should be (n_components, n_channels) for direct matrix multiply
-        # If shape is (n_channels, n_channels), we need to slice ROWS
-        # If shape is already (n_components, n_channels), use as-is
-
-        # if csp_filters.shape[0] == csp_filters.shape[1]:
-        #     # Full filter matrix - slice first n_components ROWS
-        #     self.csp_filters = csp_filters[:self.n_components, :]
-        
         if csp_filters.shape[0] == csp_filters.shape[1]:
             # MNE slices the 'top' and 'bottom' components
             # For n_components=6, this takes rows [0, 1, 2] and rows [-3, -2, -1]
@@ -150,7 +142,6 @@ class EventAlignedBCI:
                 start_sample = event_sample + int(0.5 * self.sf)
                 end_sample = event_sample + int(4.0 * self.sf)
                 
-                # Map event to label - MUST match training labels!
                 
                 true_label = 0 if event_name == 'T1' else 1
                 label_name = 'Left Hand' if event_name == 'T1' else 'Right Hand'
@@ -203,18 +194,15 @@ class EventAlignedBCI:
         filtered_signals = self.csp_filters @ motor_data
         
         # Step 3: Compute average power per CSP component
-        # MNE uses: (X**2).mean(axis=2) - i.e., mean squared value, NOT variance!
+        
         avg_power = np.mean(filtered_signals ** 2, axis=1)  # (n_components,)
         
         # Step 4: Log transform (if used during training)
-        # MNE just does log(avg_power), no normalization by total
+        
         if self.csp_log:
             features = np.log(avg_power + 1e-10)
         else:
             features = avg_power
-        
-        # NOTE: Do NOT normalize here with csp_mean/csp_std!
-        # The StandardScaler in classify() will handle all normalization.
         
         return features  # (n_components,)
         

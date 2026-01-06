@@ -66,7 +66,7 @@ with right_col:
     stop_button = st.button("Stop Stream")
     st.write("")
     st.write("Model file:")
-    st.text("/data/motor_imagery_model.pkl (edit path below if needed)")
+    st.text("/data/motor_imagery_model.pkl")
     st.write("")
     st.write("Tip: close the Codespaces forwarded port to stop.")
 
@@ -160,8 +160,7 @@ def start_streaming():
         st.session_state.running = False
         return
 
-    # Adjust these paths if your workspace layout differs
-    EDF_FILE = "data/S072R04.edf"
+    EDF_FILE = "data/S034R04.edf"
     MODEL_PKL = "models/model_csp_bundle.pkl"
     MOTOR_CHANNELS = [1, 3, 5, 8, 10, 12, 15, 17, 19]
 
